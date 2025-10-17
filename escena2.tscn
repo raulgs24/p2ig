@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://idp0e831rx8y"]
+
+[ext_resource type="Script" uid="uid://olug7xmwmkcj" path="res://camera_3d.gd" id="1_ry5nh"]
+[ext_resource type="PackedScene" uid="uid://cugsaswecgih0" path="res://MODELOS 3D/Hyper Casual Character.glb" id="2_iilfr"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.331437)
+script = ExtResource("1_ry5nh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.331437)
+
+[node name="Root Scene" parent="." instance=ExtResource("2_iilfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06915021, 1.1920929e-07, -0.059904814)

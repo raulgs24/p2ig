@@ -1,0 +1,48 @@
+[gd_scene load_steps=10 format=3 uid="uid://b8fobvqugx080"]
+
+[ext_resource type="Script" uid="uid://byx7u60hwy151" path="res://SCRIPTS/script_raiz.gd" id="1_culvp"]
+[ext_resource type="Script" uid="uid://olug7xmwmkcj" path="res://camera_3d.gd" id="1_jj24b"]
+[ext_resource type="PackedScene" uid="uid://cugsaswecgih0" path="res://MODELOS 3D/Hyper Casual Character.glb" id="3_culvp"]
+[ext_resource type="Script" uid="uid://tggw7x6tgl46" path="res://SCRIPTS/donut.gd" id="4_dl4gu"]
+[ext_resource type="PackedScene" uid="uid://b8kkecocn4b8h" path="res://MODELOS 3D/Zuck Head.glb" id="4_prnxx"]
+[ext_resource type="PackedScene" uid="uid://jp7ps24knmty" path="res://MODELOS 3D/WIzard Gnome.glb" id="6_1caww"]
+[ext_resource type="ArrayMesh" uid="uid://bwdba2i8pt5go" path="res://MODELOS 3D/77.obj" id="6_x67h1"]
+[ext_resource type="Script" uid="uid://vaj8kblxok3n" path="res://cubo_8_vertices.gd" id="8_cuggs"]
+[ext_resource type="Script" uid="uid://o2qrp301jp2e" path="res://cubo_24_vertices.gd" id="9_okv1d"]
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_culvp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5516491, -0.6596476, 0.51043934, 0.48417518, 0.75157505, 0.44800594, -0.6791595, 0, 0.73399067, 1.6520965, 1.6443279, 2.7566621)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22229767, 1.0285106, 3.0262275)
+script = ExtResource("1_jj24b")
+
+[node name="ObjetosP2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.171457, 0, 0)
+visible = false
+
+[node name="PERSONA" parent="ObjetosP2" instance=ExtResource("3_culvp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9275761, 0, 0.8591248)
+
+[node name="MARK" parent="ObjetosP2" instance=ExtResource("4_prnxx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7872284, 0, 0)
+
+[node name="GNOMO" parent="ObjetosP2" instance=ExtResource("6_1caww")]
+transform = Transform3D(0.03742842, 0, -0.49859715, 0, 0.5, 0, 0.49859715, 0, 0.03742842, -0.007336557, -1.1920929e-07, -0.84656906)
+
+[node name="SOFA" type="MeshInstance3D" parent="ObjetosP2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.332155, 0.16347694, -0.9458449)
+mesh = ExtResource("6_x67h1")
+
+[node name="Donut" type="MeshInstance3D" parent="."]
+visible = false
+script = ExtResource("4_dl4gu")
+
+[node name="Cubo8Vertices" type="MeshInstance3D" parent="."]
+script = ExtResource("8_cuggs")
+
+[node name="Cubo24Vertices" type="Node3D" parent="."]
+script = ExtResource("9_okv1d")
